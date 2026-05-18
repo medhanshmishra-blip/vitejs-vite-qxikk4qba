@@ -1,0 +1,336 @@
+{
+  "name": "vite-react-typescript-starter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12"
+  }
+}export default function ArcadeHub() {
+  import { useEffect, useRef, useState } from "react";
+
+export default function ArcadeHub() {
+  const [messages, setMessages] = useState([
+    { user: "Player1", text: "Welcome to ArcadeHub! 🎮" },
+    { user: "GamerX", text: "Who wants to play chess?" },
+  ]);
+
+  const [input, setInput] = useState("");
+  const audioRef = useRef(null);
+
+  const sendMessage = () => {
+    if (!input.trim()) return;
+
+    setMessages([
+      ...messages,
+      {
+        user: "You",
+        text: input,
+      },
+    ]);
+
+    setInput("");
+  };
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = 0.3;
+    }
+  }, []);
+
+  const games = [
+    {
+      title: "Space Runner",
+      description: "Dodge obstacles and survive in space.",
+      image:
+        "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop",
+      link: "https://playpager.com/embed/chess/index.html",
+    },
+    {
+      title: "Puzzle Master",
+      description: "Solve fun brain puzzles.",
+      image:
+        "https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1200&auto=format&fit=crop",
+      link: "https://playpager.com/embed/checkers/index.html",
+    },
+    {
+      title: "Retro Racing",
+      description: "Fast-paced racing action.",
+      image:
+        "https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=1200&auto=format&fit=crop",
+      link: "https://playpager.com/embed/minesweeper/index.html",
+    },
+    {
+      title: "Galaxy Battle",
+      description: "Defend your galaxy from enemies.",
+      image:
+        "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=1200&auto=format&fit=crop",
+      link: "https://playpager.com/embed/backgammon/index.html",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-black text-white">
+      <audio
+        ref={audioRef}
+        autoPlay
+        loop
+        controls
+        className="fixed bottom-4 left-4 z-50"
+      >
+        <source
+          src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=future-bass-fashion-10954.mp3"
+          type="audio/mpeg"
+        />
+      </audio>
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-black/50 backdrop-blur-lg">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <h1 className="text-3xl font-black tracking-wide text-cyan-400">
+            ArcadeHub
+          </h1>
+
+          <nav className="hidden gap-6 md:flex">
+            <a href="#games" className="hover:text-cyan-400 transition">
+              Games
+            </a>
+            <a href="#featured" className="hover:text-cyan-400 transition">
+              Featured
+            </a>
+            <a href="#about" className="hover:text-cyan-400 transition">
+              About
+            </a>
+          </nav>
+
+          <button className="rounded-2xl bg-cyan-500 px-5 py-2 font-semibold text-black shadow-lg shadow-cyan-500/40 transition hover:scale-105">
+            Play Now
+          </button>
+        </div>
+      </header>
+
+      <section className="relative overflow-hidden px-6 py-24">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(34,211,238,0.25),transparent_40%)]" />
+
+        <div className="relative mx-auto max-w-7xl text-center">
+          <div className="mb-6 inline-block rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-1 text-sm text-cyan-300">
+            🎮 Free Browser Games
+          </div>
+
+          <h2 className="mx-auto max-w-4xl text-5xl font-black leading-tight md:text-7xl">
+            Play Amazing Games Instantly
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
+            A modern gaming website inspired by arcade platforms. Enjoy fun
+            browser games with a smooth gaming experience.
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <button className="rounded-2xl bg-cyan-500 px-8 py-4 text-lg font-bold text-black transition hover:scale-105">
+              Start Playing
+            </button>
+
+            <button className="rounded-2xl border border-white/20 px-8 py-4 text-lg font-bold transition hover:bg-white/10">
+              Explore Games
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured" className="px-6 py-10">
+        <div className="mx-auto max-w-7xl rounded-[32px] border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-md">
+          <div className="grid gap-10 md:grid-cols-2 items-center">
+            <div>
+              <p className="mb-3 text-cyan-400 font-semibold uppercase tracking-[0.3em]">
+                Featured Game
+              </p>
+              <h3 className="text-4xl font-black">Ultimate Chess Arena</h3>
+              <p className="mt-5 text-gray-300 leading-relaxed">
+                Challenge your friends in a classic online chess battle directly
+                from your browser.
+              </p>
+
+              <a
+                href="https://playpager.com/embed/chess/index.html"
+                target="_blank"
+                className="mt-6 inline-block rounded-2xl bg-cyan-500 px-6 py-3 font-bold text-black transition hover:scale-105"
+              >
+                Launch Game
+              </a>
+            </div>
+
+            <div className="overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
+              <iframe
+                src="https://playpager.com/embed/chess/index.html"
+                title="Chess Game"
+                className="h-[420px] w-full bg-black"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" className="px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 flex items-center justify-between">
+            <div>
+              <h3 className="text-4xl font-black">Trending Games</h3>
+              <p className="mt-2 text-gray-400">
+                Play free games directly in your browser.
+              </p>
+            </div>
+
+            <div className="hidden md:flex gap-3">
+              <button className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 hover:bg-white/10">
+                Action
+              </button>
+              <button className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 hover:bg-white/10">
+                Racing
+              </button>
+              <button className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 hover:bg-white/10">
+                Puzzle
+              </button>
+            </div>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {games.map((game, index) => (
+              <div
+                key={index}
+                className="group overflow-hidden rounded-[28px] border border-white/10 bg-white/5 shadow-lg transition duration-300 hover:-translate-y-2 hover:border-cyan-400/40 hover:shadow-cyan-500/20"
+              >
+                <div className="overflow-hidden">
+                  <img
+                    src={game.image}
+                    alt={game.title}
+                    className="h-52 w-full object-cover transition duration-500 group-hover:scale-110"
+                  />
+                </div>
+
+                <div className="p-5">
+                  <h4 className="text-2xl font-bold">{game.title}</h4>
+                  <p className="mt-2 text-sm text-gray-400">
+                    {game.description}
+                  </p>
+
+                  <a
+                    href={game.link}
+                    target="_blank"
+                    className="mt-5 inline-block rounded-xl bg-cyan-500 px-5 py-2 font-semibold text-black transition hover:scale-105"
+                  >
+                    Play Game
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-16">
+        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md">
+            <h4 className="text-2xl font-black">100+ Games</h4>
+            <p className="mt-3 text-gray-400">
+              Add more browser games anytime.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md">
+            <h4 className="text-2xl font-black">Multiplayer Fun</h4>
+            <p className="mt-3 text-gray-400">
+              Play and compete with friends online.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md">
+            <h4 className="text-2xl font-black">Smooth Performance</h4>
+            <p className="mt-3 text-gray-400">
+              Optimized for mobile and desktop devices.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 text-center">
+            <h3 className="text-4xl font-black">Live Multiplayer Chat</h3>
+            <p className="mt-3 text-gray-400">
+              Chat with players while gaming.
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-3xl rounded-[30px] border border-white/10 bg-white/5 p-6 backdrop-blur-md shadow-2xl">
+            <div className="h-[350px] overflow-y-auto rounded-2xl bg-black/30 p-4">
+              {messages.map((msg, index) => (
+                <div
+                  key={index}
+                  className="mb-4 rounded-2xl bg-white/5 p-3"
+                >
+                  <span className="font-bold text-cyan-400">
+                    {msg.user}: 
+                  </span>
+                  <span className="text-gray-200">{msg.text}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 flex gap-3">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Type your message..."
+                className="flex-1 rounded-2xl border border-white/10 bg-black/40 px-4 py-3 outline-none focus:border-cyan-400"
+              />
+
+              <button
+                onClick={sendMessage}
+                className="rounded-2xl bg-cyan-500 px-6 py-3 font-bold text-black transition hover:scale-105"
+              >
+                Send
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="px-6 py-20">
+        <div className="mx-auto max-w-5xl rounded-[32px] border border-cyan-500/20 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 p-10 text-center shadow-2xl backdrop-blur-lg">
+          <h3 className="text-4xl font-black">About ArcadeHub</h3>
+          <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-gray-300">
+            ArcadeHub is a modern browser gaming website inspired by popular
+            gaming platforms. You can add more HTML5 games, leaderboards,
+            multiplayer systems, login pages, and tournaments.
+          </p>
+        </div>
+      </section>
+
+      <footer className="border-t border-white/10 px-6 py-8 text-center text-gray-500">
+        <p>© 2026 ArcadeHub — Built for gamers 🎮</p>
+      </footer>
+    </div>
+  );
+}
+
